@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Shinfield St Mary's CE (VA) Junior School — crest.
+  SVG approximation of the school's chestnut-leaf crest.
+  To use the official photo/PNG instead, replace this file with
+  school-logo.png (and update the <img src> in index.html).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img"
+     aria-label="Shinfield St Mary's CE (VA) Junior School crest">
+  <defs>
+    <!-- Top arc: text reads left-to-right across the top -->
+    <path id="topArc" d="M 70,210 A 145,145 0 0 1 350,210" fill="none"/>
+    <!-- Bottom arc: path goes right-to-left along the bottom so text reads upright -->
+    <path id="bottomArc" d="M 350,210 A 145,145 0 0 1 70,210" fill="none"/>
+
+    <radialGradient id="leafGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%"  stop-color="#4cc46a"/>
+      <stop offset="100%" stop-color="#2f9d52"/>
+    </radialGradient>
+  </defs>
+
+  <!-- White background -->
+  <circle cx="210" cy="210" r="208" fill="white"/>
+
+  <!-- Subtle outer ring (very thin, optional) -->
+  <circle cx="210" cy="210" r="200" fill="none" stroke="#000" stroke-width="0.5" opacity="0.0"/>
+
+  <!-- ===== Chestnut leaf cluster (5 leaflets radiating from a stem) ===== -->
+  <g transform="translate(210,235)" stroke="#6b3a17" stroke-width="2.2" stroke-linejoin="round">
+    <!-- Brown stem rising from below -->
+    <path d="M 0,95 Q -2,55 0,5" stroke="#6b3a17" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+    <!-- Lower-left leaflet -->
+    <g transform="rotate(-72)">
+      <path d="M 0,0 C -10,-25 -22,-45 -10,-78 C 0,-95 18,-92 22,-78 C 30,-50 18,-22 12,-5 Z"
+            fill="url(#leafGrad)"/>
+      <path d="M 0,-3 Q 8,-40 14,-72" fill="none" stroke="#6b3a17" stroke-width="1.4"/>
+    </g>
+
+    <!-- Upper-left leaflet -->
+    <g transform="rotate(-36)">
+      <path d="M 0,0 C -14,-30 -28,-60 -10,-105 C 4,-120 24,-118 26,-100 C 30,-65 14,-25 6,-5 Z"
+            fill="url(#leafGrad)"/>
+      <path d="M 0,-3 Q 6,-50 12,-95" fill="none" stroke="#6b3a17" stroke-width="1.4"/>
+      <path d="M 4,-30 Q -8,-38 -16,-46" fill="none" stroke="#6b3a17" stroke-width="1"/>
+      <path d="M 8,-55 Q -2,-62 -12,-72" fill="none" stroke="#6b3a17" stroke-width="1"/>
+    </g>
+
+    <!-- Centre (top) leaflet — biggest -->
+    <g>
+      <path d="M 0,0 C -22,-40 -30,-90 -8,-135 C 4,-150 22,-148 30,-130 C 40,-90 22,-30 8,-5 Z"
+            fill="url(#leafGrad)"/>
+      <path d="M 0,-3 Q 4,-65 12,-125" fill="none" stroke="#6b3a17" stroke-width="1.6"/>
+      <path d="M 4,-30 Q -10,-40 -20,-50" fill="none" stroke="#6b3a17" stroke-width="1"/>
+      <path d="M 6,-60 Q -6,-72 -16,-82" fill="none" stroke="#6b3a17" stroke-width="1"/>
+      <path d="M 8,-90 Q -2,-100 -10,-108" fill="none" stroke="#6b3a17" stroke-width="1"/>
+      <path d="M 10,-30 Q 22,-40 30,-46" fill="none" stroke="#6b3a17" stroke-width="1"/>
+      <path d="M 12,-60 Q 24,-70 32,-78" fill="none" stroke="#6b3a17" stroke-width="1"/>
+    </g>
+
+    <!-- Upper-right leaflet -->
+    <g transform="rotate(36)">
+      <path d="M 0,0 C 14,-30 28,-60 10,-105 C -4,-120 -24,-118 -26,-100 C -30,-65 -14,-25 -6,-5 Z"
+            fill="url(#leafGrad)"/>
+      <path d="M 0,-3 Q -6,-50 -12,-95" fill="none" stroke="#6b3a17" stroke-width="1.4"/>
+      <path d="M -4,-30 Q 8,-38 16,-46" fill="none" stroke="#6b3a17" stroke-width="1"/>
+      <path d="M -8,-55 Q 2,-62 12,-72" fill="none" stroke="#6b3a17" stroke-width="1"/>
+    </g>
+
+    <!-- Lower-right leaflet -->
+    <g transform="rotate(72)">
+      <path d="M 0,0 C 10,-25 22,-45 10,-78 C 0,-95 -18,-92 -22,-78 C -30,-50 -18,-22 -12,-5 Z"
+            fill="url(#leafGrad)"/>
+      <path d="M 0,-3 Q -8,-40 -14,-72" fill="none" stroke="#6b3a17" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <!-- ===== Circular text ===== -->
+  <text font-family="Georgia, 'Times New Roman', serif"
+        font-size="30" font-weight="700" fill="#000"
+        letter-spacing="2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+      SHINFIELD ST MARY'S
+    </textPath>
+  </text>
+
+  <text font-family="Georgia, 'Times New Roman', serif"
+        font-size="30" font-weight="700" fill="#000"
+        letter-spacing="2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+      CE (VA) JUNIOR SCHOOL
+    </textPath>
+  </text>
+</svg>

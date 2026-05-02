@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sports Zone — penalty shootouts, run chases and athletics meet maths. Fun mini games for pupils that practise real curriculum skills.">
+  <meta name="theme-color" content="#0d6e6e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sports Zone — Shinfield St Mary's CE Junior School</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6e6e'/%3E%3Ctext x='50%25' y='58%25' font-family='Arial' font-size='32' font-weight='800' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar"><div class="container"><span>Welcome to Shinfield St Mary's — a Church of England Junior School</span><span><a href="contact.html">0118 988 3663</a> &middot; <a href="contact.html">Contact us</a></span></div></div>
+  <header class="site-header"><div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">SM</span><span class="brand-name">Shinfield St Mary's<small>CE Junior School</small></span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰ Menu</button>
+    <nav aria-label="Primary"><ul class="nav-links" id="primary-nav">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="parents-info.html">Parents Info</a></li><li><a href="eco-dome.html">Eco Dome &amp; Miyawaki Forest</a></li><li><a href="maths-games.html">Maths Games</a></li><li><a href="sports.html">Sports Zone</a></li><li><a href="ebooks.html">eBooks</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></nav>
+  </div></header>
+
+  <main id="main">
+    <section class="page-hero" style="background:linear-gradient(135deg,#1e4f8a 0%,#0d6e6e 100%);">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Home</a> &rsaquo; Sports Zone</p>
+        <h1>Sports Zone</h1>
+        <p class="lede">Four sport mini‑games — every one of them sneaks a bit of maths in! Just like our PE lessons, where 10 to 15 different sports are on offer through the year.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="tabs" role="tablist" id="sport-tabs">
+          <button class="active" data-game="penalty" role="tab" aria-selected="true">⚽ Penalty Shootout</button>
+          <button data-game="cricket" role="tab" aria-selected="false">🏏 Cricket Run Chase</button>
+          <button data-game="athletics" role="tab" aria-selected="false">🏃 Athletics Stadium</button>
+          <button data-game="swim" role="tab" aria-selected="false">🏊 Swimming Lengths</button>
+        </div>
+
+        <!-- ===== PENALTY SHOOTOUT ===== -->
+        <section id="sport-penalty" class="game-shell" role="tabpanel" aria-label="Penalty Shootout">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Penalty Shootout ⚽</h2>
+              <p class="muted">Five penalties. Choose where to shoot — but first, get the maths right or the goalie reads your mind!</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">⚽ Goals: <span id="pen-score">0</span>/5</span>
+                <span class="stat-pill tone-coral">🥅 Saved: <span id="pen-saved">0</span></span>
+                <span class="stat-pill tone-sun">🏆 Best: <span id="pen-best">0</span></span>
+              </div>
+
+              <div class="pitch" style="margin:1rem 0;">
+                <svg class="illus-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-label="Goal and goalkeeper">
+                  <!-- goal posts -->
+                  <rect x="80" y="35" width="240" height="6" fill="white"/>
+                  <rect x="80" y="35" width="6" height="120" fill="white"/>
+                  <rect x="314" y="35" width="6" height="120" fill="white"/>
+                  <!-- net -->
+                  <g stroke="white" stroke-width="1" opacity=".55" fill="none">
+                    <line x1="86" y1="41" x2="86" y2="155"/>
+                    <line x1="146" y1="41" x2="146" y2="155"/>
+                    <line x1="206" y1="41" x2="206" y2="155"/>
+                    <line x1="266" y1="41" x2="266" y2="155"/>
+                    <line x1="314" y1="41" x2="314" y2="155"/>
+                    <line x1="86" y1="60" x2="314" y2="60"/>
+                    <line x1="86" y1="90" x2="314" y2="90"/>
+                    <line x1="86" y1="120" x2="314" y2="120"/>
+                    <line x1="86" y1="150" x2="314" y2="150"/>
+                  </g>
+                  <!-- 6-yard box -->
+                  <rect x="50" y="155" width="300" height="40" fill="rgba(255,255,255,.05)" stroke="white" stroke-width="2"/>
+                  <!-- goalkeeper (moves via JS) -->
+                  <g id="keeper" transform="translate(200,80)">
+                    <circle cx="0" cy="-20" r="12" fill="#ffd9b3"/>
+                    <rect x="-12" y="-10" width="24" height="32" fill="#ff7a59" rx="4"/>
+                    <rect x="-22" y="-5" width="10" height="22" fill="#ff7a59" rx="3"/>
+                    <rect x="12"  y="-5" width="10" height="22" fill="#ff7a59" rx="3"/>
+                  </g>
+                  <!-- ball (animated via JS) -->
+                  <circle id="ball" cx="200" cy="190" r="8" fill="white" stroke="#222" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <div id="pen-game">
+                <p><strong>Maths warm‑up:</strong></p>
+                <div class="game-question" id="pen-question" style="font-size:1.6rem;padding:.75rem;">Solve this first…</div>
+                <div class="text-center">
+                  <input id="pen-input" class="input-answer" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer">
+                  <button id="pen-submit" class="btn btn-solid">Solve</button>
+                </div>
+                <div class="feedback" id="pen-feedback" aria-live="polite"></div>
+
+                <div id="pen-aim" hidden>
+                  <p class="text-center"><strong>Where will you shoot?</strong></p>
+                  <div class="answer-grid" style="grid-template-columns:repeat(5,1fr);">
+                    <button class="answer-btn" data-aim="0">Top‑L</button>
+                    <button class="answer-btn" data-aim="1">Bot‑L</button>
+                    <button class="answer-btn" data-aim="2">Centre</button>
+                    <button class="answer-btn" data-aim="3">Bot‑R</button>
+                    <button class="answer-btn" data-aim="4">Top‑R</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="pen-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Final whistle!</h3>
+                  <p id="pen-result"></p>
+                  <button class="btn btn-primary btn-sm" id="pen-restart">Take five more</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>Maths in football</h3>
+              <p>Probability! There are five places to shoot and the keeper picks one. If you shoot at random the keeper saves about <strong>1 in 5</strong> on average — but get the maths right and you put the goalie off, lowering the save rate.</p>
+              <p>Top tip: aim for the corners (Top‑L or Top‑R). They're hardest to reach.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== CRICKET RUN CHASE ===== -->
+        <section id="sport-cricket" class="game-shell" hidden role="tabpanel" aria-label="Cricket Run Chase">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Cricket Run Chase 🏏</h2>
+              <p class="muted">You need to chase a target. Each ball is a maths question — get it right and choose how many runs to take. Wrong = OUT! Three lives.</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">🏏 Runs: <span id="ck-runs">0</span></span>
+                <span class="stat-pill tone-coral">🎯 Target: <span id="ck-target">50</span></span>
+                <span class="stat-pill tone-sun">❤️ Lives: <span id="ck-lives">3</span></span>
+              </div>
+
+              <div id="ck-setup">
+                <p><strong>Choose your match:</strong></p>
+                <div class="answer-grid" style="grid-template-columns:repeat(3,1fr);" id="ck-pick"></div>
+              </div>
+
+              <div id="ck-game" hidden>
+                <div class="game-question" id="ck-question">7 + 8 = ?</div>
+                <div class="text-center">
+                  <input id="ck-input" class="input-answer" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer">
+                </div>
+                <div class="feedback" id="ck-feedback" aria-live="polite"></div>
+
+                <div id="ck-runs-pick" hidden>
+                  <p class="text-center"><strong>Take how many runs?</strong></p>
+                  <div class="answer-grid" style="grid-template-columns:repeat(5,1fr);">
+                    <button class="answer-btn" data-runs="1">1</button>
+                    <button class="answer-btn" data-runs="2">2</button>
+                    <button class="answer-btn" data-runs="3">3</button>
+                    <button class="answer-btn" data-runs="4">4</button>
+                    <button class="answer-btn" data-runs="6">6</button>
+                  </div>
+                  <p class="muted text-center"><small>Bigger runs are riskier — you might be caught!</small></p>
+                </div>
+              </div>
+
+              <div id="ck-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Match over</h3>
+                  <p id="ck-result"></p>
+                  <button class="btn btn-primary btn-sm" id="ck-restart">New match</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>Why this is maths</h3>
+              <p>Cricket is full of arithmetic — adding partnerships, working out the run rate, deciding whether a 4 or a single is the smarter shot. Watch real matches and you'll spot the maths everywhere.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== ATHLETICS ===== -->
+        <section id="sport-athletics" class="game-shell" hidden role="tabpanel" aria-label="Athletics Stadium">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Athletics Stadium 🏃</h2>
+              <p class="muted">A meet with five events. After each one you'll see the times — work out the average, the difference, the winner and more.</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">🏆 Score: <span id="at-score">0</span>/5</span>
+              </div>
+
+              <div id="at-game">
+                <div class="card" style="background:var(--c-primary-light);border-color:var(--c-primary);">
+                  <h3 class="mt-0" id="at-event">Event 1: 100m sprint</h3>
+                  <table style="width:100%;border-collapse:collapse;" id="at-table"></table>
+                </div>
+                <div class="game-question" id="at-question" style="font-size:1.4rem;padding:.75rem;">…</div>
+                <div class="text-center">
+                  <input id="at-input" class="input-answer" type="number" step="any" inputmode="decimal" autocomplete="off" aria-label="Your answer">
+                  <button id="at-submit" class="btn btn-solid">Submit</button>
+                </div>
+                <div class="feedback" id="at-feedback" aria-live="polite"></div>
+              </div>
+
+              <div id="at-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Final podium!</h3>
+                  <p id="at-result"></p>
+                  <button class="btn btn-primary btn-sm" id="at-restart">New meet</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>Maths in athletics</h3>
+              <p>To compare runners we use averages, differences and conversions between seconds and minutes. To plan training we use percentage improvements. Athletics meets are full of mathematics!</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== SWIMMING LENGTHS ===== -->
+        <section id="sport-swim" class="game-shell" hidden role="tabpanel" aria-label="Swimming Pool Lengths">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Swimming Pool Lengths 🏊</h2>
+              <p class="muted">The pool is 25m long. Solve a length challenge, then choose a stroke — each stroke covers a different number of lengths. Reach the target distance!</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">🏊 Distance: <span id="sw-dist">0</span>m</span>
+                <span class="stat-pill tone-coral">🎯 Target: <span id="sw-target">400</span>m</span>
+                <span class="stat-pill tone-sun">⚡ Energy: <span id="sw-energy">10</span></span>
+              </div>
+
+              <!-- Pool visual -->
+              <div style="margin:1rem 0;">
+                <svg class="illus-svg" viewBox="0 0 400 80" xmlns="http://www.w3.org/2000/svg" aria-label="Pool diagram">
+                  <rect x="2" y="10" width="396" height="60" fill="#bfeaea" stroke="#0d6e6e" stroke-width="3" rx="6"/>
+                  <g stroke="#0d6e6e" stroke-width="1" stroke-dasharray="6 4" opacity=".5">
+                    <line x1="2" y1="25" x2="398" y2="25"/>
+                    <line x1="2" y1="40" x2="398" y2="40"/>
+                    <line x1="2" y1="55" x2="398" y2="55"/>
+                  </g>
+                  <circle id="swimmer" cx="20" cy="40" r="8" fill="#ff7a59" stroke="white" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div id="sw-game">
+                <div class="game-question" id="sw-question">…</div>
+                <div class="text-center">
+                  <input id="sw-input" class="input-answer" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer">
+                  <button id="sw-submit" class="btn btn-solid">Solve</button>
+                </div>
+                <div class="feedback" id="sw-feedback" aria-live="polite"></div>
+
+                <div id="sw-stroke" hidden>
+                  <p class="text-center"><strong>Choose your stroke:</strong></p>
+                  <div class="answer-grid" style="grid-template-columns:repeat(4,1fr);">
+                    <button class="answer-btn" data-stroke="2" data-cost="1">Front&nbsp;Crawl<br><small>2 lengths</small></button>
+                    <button class="answer-btn" data-stroke="1" data-cost="0">Breaststroke<br><small>1 length</small></button>
+                    <button class="answer-btn" data-stroke="3" data-cost="2">Butterfly<br><small>3 lengths</small></button>
+                    <button class="answer-btn" data-stroke="1" data-cost="-1">Float<br><small>recover energy</small></button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="sw-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Out of the pool!</h3>
+                  <p id="sw-result"></p>
+                  <button class="btn btn-primary btn-sm" id="sw-restart">Swim again</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>Lengths and lengths</h3>
+              <p>Most pools are <strong>25 metres</strong> long. So 4 lengths is 100m, 16 lengths is 400m. Knowing your multiples of 25 makes it much easier to plan a swim!</p>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><h4>Shinfield St Mary's CE Junior School</h4><p>A loving community where every child is known, valued and inspired to thrive.</p><p><strong>Chestnut Crescent</strong><br>Shinfield, Reading<br>Berkshire&nbsp;RG2&nbsp;9EJ</p><p><a href="contact.html">0118 988 3663</a></p></div>
+        <div><h4>School</h4><ul class="footer-list"><li><a href="about.html">About</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="eco-dome.html">Eco Dome</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Pupil Zone</h4><ul class="footer-list"><li><a href="maths-games.html">Maths Games</a></li><li><a href="sports.html">Sports Zone</a></li><li><a href="ebooks.html">eBooks Library</a></li></ul></div>
+        <div><h4>Information</h4><ul class="footer-list"><li><a href="parents-info.html">Parents Info</a></li><li><a href="about.html#safeguarding">Safeguarding</a></li><li><a href="about.html#governors">Governors</a></li><li><a href="about.html#trust">Agape Trust</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; <span id="year">2026</span> Shinfield St Mary's CE Junior School. Part of the Agape Multi Academy Trust.</span><span>Registered in England.</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/games/sports.js" defer></script>
+</body>
+</html>

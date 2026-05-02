@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fun maths mini-games for pupils — times tables, number bonds, fractions, place value and mental maths marathon.">
+  <meta name="theme-color" content="#0d6e6e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Maths Games — Shinfield St Mary's CE Junior School</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6e6e'/%3E%3Ctext x='50%25' y='58%25' font-family='Arial' font-size='32' font-weight='800' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar"><div class="container"><span>Welcome to Shinfield St Mary's — a Church of England Junior School</span><span><a href="contact.html">0118 988 3663</a> &middot; <a href="contact.html">Contact us</a></span></div></div>
+  <header class="site-header"><div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">SM</span><span class="brand-name">Shinfield St Mary's<small>CE Junior School</small></span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰ Menu</button>
+    <nav aria-label="Primary"><ul class="nav-links" id="primary-nav">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="parents-info.html">Parents Info</a></li><li><a href="eco-dome.html">Eco Dome &amp; Miyawaki Forest</a></li><li><a href="maths-games.html">Maths Games</a></li><li><a href="sports.html">Sports Zone</a></li><li><a href="ebooks.html">eBooks</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></nav>
+  </div></header>
+
+  <main id="main">
+    <section class="page-hero" style="background:linear-gradient(135deg,#ff7a59 0%,#c0392b 100%);">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Home</a> &rsaquo; Maths Games</p>
+        <h1>Maths Games</h1>
+        <p class="lede">Five mini‑games to sharpen your maths skills. Pick a game, beat your best score, and see how far you can climb!</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <!-- Tab switcher -->
+        <div class="tabs" role="tablist" id="game-tabs">
+          <button class="active" data-game="times" role="tab" aria-selected="true">✖️ Times Tables Quest</button>
+          <button data-game="bonds" role="tab" aria-selected="false">🔟 Number Bonds Blitz</button>
+          <button data-game="fractions" role="tab" aria-selected="false">🍕 Fraction Pizza</button>
+          <button data-game="place" role="tab" aria-selected="false">🚀 Place Value Rocket</button>
+          <button data-game="marathon" role="tab" aria-selected="false">⏱ Mental Maths Marathon</button>
+        </div>
+
+        <!-- ===== TIMES TABLES ===== -->
+        <section id="game-times" class="game-shell" role="tabpanel" aria-label="Times Tables Quest">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Times Tables Quest</h2>
+              <p class="muted">Pick a tables family, then answer 10 questions as fast as you can. 3‑star rating for a perfect run!</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">⭐ Score: <span id="times-score">0</span>/<span id="times-total">10</span></span>
+                <span class="stat-pill tone-coral">🔥 Streak: <span id="times-streak">0</span></span>
+                <span class="stat-pill tone-sun">🏆 Best: <span id="times-best">0</span></span>
+              </div>
+              <div class="progress-bar"><span id="times-progress"></span></div>
+
+              <div id="times-setup">
+                <p><strong>Choose a tables family:</strong></p>
+                <div class="answer-grid" style="grid-template-columns:repeat(4,1fr);" id="times-pick">
+                  <!-- buttons rendered by JS -->
+                </div>
+              </div>
+
+              <div id="times-game" hidden>
+                <div class="game-question" id="times-question">2 × 3 = ?</div>
+                <div class="answer-grid" id="times-answers"></div>
+                <div class="feedback" id="times-feedback" aria-live="polite"></div>
+              </div>
+
+              <div id="times-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Quest complete!</h3>
+                  <p id="times-result"></p>
+                  <button class="btn btn-primary btn-sm" id="times-restart">Play again</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>Why this matters</h3>
+              <p>Knowing your times tables by heart frees up your brain to think about the harder bits of a problem — long multiplication, fractions, area, ratio. Top tip: practise the family you find trickiest, not the easy ones!</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== NUMBER BONDS ===== -->
+        <section id="game-bonds" class="game-shell" hidden role="tabpanel" aria-label="Number Bonds Blitz">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Number Bonds Blitz</h2>
+              <p class="muted">A number is on the screen. Type the number that pairs with it to make the target total. Beat the clock!</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">⭐ Score: <span id="bonds-score">0</span></span>
+                <span class="stat-pill tone-coral">⏱ Time: <span id="bonds-time">60</span>s</span>
+                <span class="stat-pill tone-sun">🏆 Best: <span id="bonds-best">0</span></span>
+              </div>
+
+              <div id="bonds-setup">
+                <p><strong>Choose your target total:</strong></p>
+                <div class="answer-grid" style="grid-template-columns:repeat(5,1fr);" id="bonds-pick"></div>
+              </div>
+
+              <div id="bonds-game" hidden>
+                <div class="game-question" id="bonds-question">7 + ? = 10</div>
+                <div class="text-center">
+                  <input id="bonds-input" class="input-answer" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer">
+                  <button id="bonds-submit" class="btn btn-solid">Check</button>
+                </div>
+                <div class="feedback" id="bonds-feedback" aria-live="polite"></div>
+              </div>
+
+              <div id="bonds-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Time's up!</h3>
+                  <p id="bonds-result"></p>
+                  <button class="btn btn-primary btn-sm" id="bonds-restart">Play again</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>Why this matters</h3>
+              <p>Number bonds are the hidden glue of mental arithmetic. Once you can spot pairs to 10, 20 and 100 instantly, adding and subtracting larger numbers becomes much easier.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== FRACTIONS PIZZA ===== -->
+        <section id="game-fractions" class="game-shell" hidden role="tabpanel" aria-label="Fraction Pizza">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Fraction Pizza 🍕</h2>
+              <p class="muted">Look at the pizza. How much has been eaten? Pick the right fraction.</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">⭐ Score: <span id="frac-score">0</span>/<span id="frac-total">8</span></span>
+                <span class="stat-pill tone-coral">🔥 Streak: <span id="frac-streak">0</span></span>
+              </div>
+
+              <div id="frac-game">
+                <div class="text-center">
+                  <svg id="frac-pizza" viewBox="0 0 200 200" width="220" height="220" aria-label="Pizza diagram"></svg>
+                </div>
+                <p class="text-center muted" id="frac-prompt">How much pizza has been eaten?</p>
+                <div class="answer-grid" id="frac-answers"></div>
+                <div class="feedback" id="frac-feedback" aria-live="polite"></div>
+              </div>
+
+              <div id="frac-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Yum! Round complete.</h3>
+                  <p id="frac-result"></p>
+                  <button class="btn btn-primary btn-sm" id="frac-restart">Play again</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>How fractions work</h3>
+              <p>The bottom number (the <em>denominator</em>) is how many slices the pizza has been cut into. The top number (the <em>numerator</em>) is how many of those slices have been eaten.</p>
+              <p>So if a pizza is in 8 slices and 3 have gone, that's <strong>3/8</strong> eaten.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== PLACE VALUE ROCKET ===== -->
+        <section id="game-place" class="game-shell" hidden role="tabpanel" aria-label="Place Value Rocket">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Place Value Rocket 🚀</h2>
+              <p class="muted">Each correct answer fires your rocket higher. Identify the digit's place value to launch into orbit.</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">⭐ Score: <span id="place-score">0</span>/<span id="place-total">10</span></span>
+                <span class="stat-pill tone-sun">🚀 Altitude: <span id="place-alt">0</span>km</span>
+              </div>
+
+              <div id="place-game">
+                <div class="game-question">What is the value of the highlighted digit?</div>
+                <div class="text-center" style="font-size:clamp(2.4rem,6vw,4rem);font-family:Consolas,monospace;font-weight:800;letter-spacing:.1em;" id="place-number">0</div>
+                <div class="answer-grid" id="place-answers"></div>
+                <div class="feedback" id="place-feedback" aria-live="polite"></div>
+              </div>
+
+              <!-- Rocket visual -->
+              <div id="place-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Mission complete!</h3>
+                  <p id="place-result"></p>
+                  <button class="btn btn-primary btn-sm" id="place-restart">Launch again</button>
+                </div>
+              </div>
+            </div>
+
+            <aside>
+              <svg id="place-rocket" viewBox="0 0 200 320" width="100%" aria-label="Rocket altitude visual">
+                <defs>
+                  <linearGradient id="space" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#0a0e2a"/>
+                    <stop offset=".6" stop-color="#1e4f8a"/>
+                    <stop offset="1" stop-color="#bfeaea"/>
+                  </linearGradient>
+                </defs>
+                <rect width="200" height="320" fill="url(#space)" rx="14"/>
+                <!-- stars -->
+                <g fill="white" opacity=".8">
+                  <circle cx="20" cy="30" r="1.2"/><circle cx="60" cy="60" r="1"/><circle cx="160" cy="40" r="1.4"/>
+                  <circle cx="180" cy="100" r="1"/><circle cx="40" cy="120" r="1"/><circle cx="120" cy="80" r="1.2"/>
+                  <circle cx="90" cy="20" r="1"/><circle cx="150" cy="160" r="1"/>
+                </g>
+                <!-- ground -->
+                <rect y="290" width="200" height="30" fill="#3f8e58"/>
+                <!-- rocket -->
+                <g id="rocket-g" transform="translate(80,260)">
+                  <polygon points="20,0 0,40 40,40" fill="#ff7a59"/>
+                  <rect x="6" y="40" width="28" height="48" fill="white" stroke="#0d6e6e" stroke-width="2"/>
+                  <circle cx="20" cy="60" r="6" fill="#bfeaea" stroke="#0d6e6e" stroke-width="1.5"/>
+                  <polygon points="0,80 -8,95 6,80" fill="#c0392b"/>
+                  <polygon points="40,80 48,95 34,80" fill="#c0392b"/>
+                  <!-- flame -->
+                  <polygon id="rocket-flame" points="14,88 20,108 26,88" fill="#ffc857"/>
+                </g>
+              </svg>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== MENTAL MARATHON ===== -->
+        <section id="game-marathon" class="game-shell" hidden role="tabpanel" aria-label="Mental Maths Marathon">
+          <div class="grid grid-2" style="align-items:start">
+            <div>
+              <h2 class="mt-0">Mental Maths Marathon ⏱</h2>
+              <p class="muted">Sixty seconds, mixed questions, one chance per question. How many can you nail? Press <kbd>Enter</kbd> to submit.</p>
+              <div class="game-stat-row">
+                <span class="stat-pill">⭐ Correct: <span id="mar-score">0</span></span>
+                <span class="stat-pill tone-coral">⏱ Time: <span id="mar-time">60</span>s</span>
+                <span class="stat-pill tone-sun">🏆 Best: <span id="mar-best">0</span></span>
+              </div>
+
+              <div id="mar-setup">
+                <p><strong>Choose difficulty:</strong></p>
+                <div class="answer-grid" style="grid-template-columns:repeat(3,1fr);" id="mar-pick"></div>
+              </div>
+
+              <div id="mar-game" hidden>
+                <div class="game-question" id="mar-question">7 + 8 = ?</div>
+                <div class="text-center">
+                  <input id="mar-input" class="input-answer" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer">
+                  <button id="mar-submit" class="btn btn-solid">Go</button>
+                  <button id="mar-skip" class="btn btn-outline btn-sm">Skip</button>
+                </div>
+                <div class="feedback" id="mar-feedback" aria-live="polite"></div>
+              </div>
+
+              <div id="mar-end" hidden>
+                <div class="callout tone-sun">
+                  <h3 class="mt-0">Time's up!</h3>
+                  <p id="mar-result"></p>
+                  <button class="btn btn-primary btn-sm" id="mar-restart">Try again</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="prose">
+              <h3>Marathon tips</h3>
+              <ul>
+                <li>Don't panic — go at your own pace.</li>
+                <li>Use number bonds: 8 + 7 is the same as 8 + 2 + 5 = 15.</li>
+                <li>Skip a question if it's slowing you down.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><h4>Shinfield St Mary's CE Junior School</h4><p>A loving community where every child is known, valued and inspired to thrive.</p><p><strong>Chestnut Crescent</strong><br>Shinfield, Reading<br>Berkshire&nbsp;RG2&nbsp;9EJ</p><p><a href="contact.html">0118 988 3663</a></p></div>
+        <div><h4>School</h4><ul class="footer-list"><li><a href="about.html">About</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="eco-dome.html">Eco Dome</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Pupil Zone</h4><ul class="footer-list"><li><a href="maths-games.html">Maths Games</a></li><li><a href="sports.html">Sports Zone</a></li><li><a href="ebooks.html">eBooks Library</a></li></ul></div>
+        <div><h4>Information</h4><ul class="footer-list"><li><a href="parents-info.html">Parents Info</a></li><li><a href="about.html#safeguarding">Safeguarding</a></li><li><a href="about.html#governors">Governors</a></li><li><a href="about.html#trust">Agape Trust</a></li></ul></div>
+      </div>
+      <div class="legal"><span>&copy; <span id="year">2026</span> Shinfield St Mary's CE Junior School. Part of the Agape Multi Academy Trust.</span><span>Registered in England.</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/games/maths.js" defer></script>
+</body>
+</html>
